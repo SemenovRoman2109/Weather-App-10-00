@@ -4,7 +4,7 @@ from PyQt6.QtCore import Qt
 from datetime import *
 
 class City(QFrame):
-    def __init__(self, city_name):
+    def __init__(self, city_name, selected = False):
         super().__init__()
         self.main_layout = QVBoxLayout()
         self.setLayout(self.main_layout)
@@ -12,7 +12,10 @@ class City(QFrame):
         self.main_layout.setSpacing(8)
 
         self.setFixedSize(330, 90)
-        self.setStyleSheet("background-color: transparent;")
+        if selected == True :
+            self.setStyleSheet("background-color: rgba(0, 0, 0, 0.2); border-radius: 8px")
+        else:
+            self.setStyleSheet("background-color: transparent;")
         
         self.data = get_weather(city_name)
         
@@ -25,6 +28,8 @@ class City(QFrame):
         time = datetime.now(tz).strftime("%H:%M")
         
         self.up_frame = QFrame()
+        self.up_frame.setStyleSheet("background-color: transparent;")
+
         self.up_frame.setFixedSize(314, 52)
         
         self.up_layout = QHBoxLayout()
@@ -54,6 +59,7 @@ class City(QFrame):
         self.up_layout.addWidget(self.label_temp)
 
         self.down_frame = QFrame()
+        self.down_frame.setStyleSheet("background-color: transparent;")
         self.down_frame.setFixedSize(314, 14)
 
         self.down_layout = QHBoxLayout()

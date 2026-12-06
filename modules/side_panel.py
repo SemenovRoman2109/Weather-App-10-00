@@ -16,5 +16,5 @@ class SidePanel(QFrame):
         self.setStyleSheet('background-color: rgba(0, 0, 0, 0.4)')
         self.setFixedWidth(370)
         for city in list_city:
-            city_element = City(city)
+            city_element = City(city, city == "Дніпро")
             self.main_layout.addWidget(city_element)
