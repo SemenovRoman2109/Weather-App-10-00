@@ -1,6 +1,7 @@
 from PyQt6.QtWidgets import *
 from PyQt6.QtCore import Qt
 from .weather_api import *
+from .image import MyImage
 
 class CurrentWeather(QFrame):
     def __init__(self, city_name):
@@ -38,14 +39,28 @@ class CurrentWeather(QFrame):
         temp_max = int(self.data["main"]["temp_max"])
         temp_min = int(self.data["main"]["temp_min"])
         description = self.data["weather"][0]["description"]
+        icon = self.data["weather"][0]["icon"]
         
         self.label_name = QLabel(city_name)
         self.label_name.setStyleSheet("font-size: 44px; font-weight: 500; color: white; background-color: transparent")
         self.main_layout.addWidget(self.label_name, alignment=Qt.AlignmentFlag.AlignCenter)
 
+        self.frame_temp = QFrame()
+        self.frame_temp.setStyleSheet("background-color: transparent")
+        self.frame_temp.setFixedHeight(87)
+        self.layout_temp = QHBoxLayout()
+        self.frame_temp.setLayout(self.layout_temp)
+        self.layout_temp.setContentsMargins(0, 0, 0, 0)
+        self.layout_temp.setSpacing(8)
+
+        self.main_layout.addWidget(self.frame_temp, alignment=Qt.AlignmentFlag.AlignCenter)
+
+        self.image_temp = MyImage(f"icons/{icon}.png", 76, 76)
+        self.layout_temp.addWidget(self.image_temp)
+
         self.label_temp = QLabel(f'{temp}°')
         self.label_temp.setStyleSheet("font-size: 74px; font-weight: 500; color: white; background-color: transparent")
-        self.main_layout.addWidget(self.label_temp, alignment=Qt.AlignmentFlag.AlignCenter)
+        self.layout_temp.addWidget(self.label_temp)
 
         self.label_description = QLabel(description)
         self.label_description.setStyleSheet("font-size: 24px; font-weight: 500; color: white; background-color: transparent")

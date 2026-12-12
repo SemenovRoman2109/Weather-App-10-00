@@ -25,7 +25,8 @@ class City(QFrame):
         description = self.data["weather"][0]["description"]
 
         tz = timezone(timedelta(seconds=self.data["timezone"]))
-        time = datetime.now(tz).strftime("%H:%M")
+        now = datetime.now(tz)
+        time = now.strftime("%H:%M")
         
         self.up_frame = QFrame()
         self.up_frame.setStyleSheet("background-color: transparent;")
