@@ -38,7 +38,7 @@ class CurrentWeather(QFrame):
         temp = int(self.data["main"]["temp"])
         temp_max = int(self.data["main"]["temp_max"])
         temp_min = int(self.data["main"]["temp_min"])
-        description = self.data["weather"][0]["description"]
+        description = self.data["weather"][0]["description"].capitalize()
         icon = self.data["weather"][0]["icon"]
         
         self.label_name = QLabel(city_name)

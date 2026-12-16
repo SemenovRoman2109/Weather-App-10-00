@@ -22,12 +22,12 @@ class City(QFrame):
         temp = int(self.data["main"]["temp"])
         temp_max = int(self.data["main"]["temp_max"])
         temp_min = int(self.data["main"]["temp_min"])
-        description = self.data["weather"][0]["description"]
+        description = self.data["weather"][0]["description"].capitalize()
 
         tz = timezone(timedelta(seconds=self.data["timezone"]))
         now = datetime.now(tz)
         time = now.strftime("%H:%M")
-        
+
         self.up_frame = QFrame()
         self.up_frame.setStyleSheet("background-color: transparent;")
 

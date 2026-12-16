@@ -3,6 +3,7 @@ from PyQt6.QtCore import Qt
 from .current_weather import *
 from .current_time import *
 from .forecast import *
+from .graphic import *
 
 class Content(QFrame):
     def __init__(self):
@@ -37,3 +38,6 @@ class Content(QFrame):
         
         self.forecast = Forecast("Дніпро")
         self.main_layout.addWidget(self.forecast)
+        
+        self.graphic = Graphic("Дніпро")
+        self.main_layout.addWidget(self.graphic)
